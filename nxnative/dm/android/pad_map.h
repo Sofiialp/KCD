@@ -128,7 +128,41 @@ static inline int pad_log_keys(void) {
 
 // The default dictionary: the Switch's layout by position (X on top, Y on the left, A on the right, B at the bottom).
 // The game speaks Switch positions; what the controller prints on its buttons is only a sticker.
+static inline uint64_t pad_default_bit(int scan, int key, int labels, int coded);
+
+// The key code the generic key layout (Generic.kl) gives a gamepad scan code; 0 when it has none.
+static inline int pad_generic_key(int scan) {
+    switch (scan) {
+    case PAD_SCAN_SOUTH: return PAD_KEY_BUTTON_A; case PAD_SCAN_EAST: return PAD_KEY_BUTTON_B;
+    case PAD_SCAN_NORTH: return PAD_KEY_BUTTON_X; case PAD_SCAN_WEST: return PAD_KEY_BUTTON_Y;
+    case PAD_SCAN_L1: return PAD_KEY_BUTTON_L1; case PAD_SCAN_R1: return PAD_KEY_BUTTON_R1;
+    case PAD_SCAN_L2: return PAD_KEY_BUTTON_L2; case PAD_SCAN_R2: return PAD_KEY_BUTTON_R2;
+    case PAD_SCAN_SELECT: return PAD_KEY_BUTTON_SELECT; case PAD_SCAN_START: return PAD_KEY_BUTTON_START;
+    case PAD_SCAN_L3: return PAD_KEY_BUTTON_THUMBL; case PAD_SCAN_R3: return PAD_KEY_BUTTON_THUMBR;
+    default: return 0;
+    }
+}
+static inline int pad_face_scan(int scan) {
+    return scan == PAD_SCAN_SOUTH || scan == PAD_SCAN_EAST || scan == PAD_SCAN_NORTH || scan == PAD_SCAN_WEST;
+}
+static inline int pad_face_key(int key) {
+    return key == PAD_KEY_BUTTON_A || key == PAD_KEY_BUTTON_B || key == PAD_KEY_BUTTON_X || key == PAD_KEY_BUTTON_Y;
+}
+
+// A controller whose firmware puts its buttons on other scan codes than the generic layout's (the original-firmware
+// Xbox One S pad 045e:02e0 and the clones that copy it: X on 306, LB on 308, View on 310, Menu on 311, the stick
+// clicks on 312/313) has a vendor key layout that names them right. When the scan code's generic name and the key
+// code disagree, and it is not just the face buttons' naming (a face button on a face scan code: "coded" and
+// "labels" decide those), the key code says what the button is. The vendor names go by the print (the Xbox layout).
+static inline int pad_vendor_layout(int scan, int key) {
+    if (scan <= 0 || key < PAD_KEY_BUTTON_A || key > PAD_KEY_BUTTON_SELECT || key == 98 || key == 101) return 0;  // 98/101: BUTTON_C/Z
+    if (pad_generic_key(scan) == key) return 0;
+    if (pad_face_scan(scan) && pad_face_key(key)) return 0;
+    return 1;
+}
+
 static inline uint64_t pad_default_bit(int scan, int key, int labels, int coded) {
+    if (pad_vendor_layout(scan, key)) return pad_default_bit(0, key, labels, 1);
     if (scan > 0) {   // by position: the scan code says where the button IS (the same on every controller)
         switch (scan) {
         case PAD_SCAN_SOUTH: return labels ? DM_BTN_A : DM_BTN_B;

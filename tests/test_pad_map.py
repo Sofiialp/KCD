@@ -51,6 +51,25 @@ static void defaults(void) {
     assert(pad_default_bit(PAD_SCAN_NORTH, PAD_KEY_BUTTON_X, 0, 0) == DM_BTN_X);
     assert(pad_default_bit(PAD_SCAN_SOUTH, PAD_KEY_BUTTON_A, 0, 0) == DM_BTN_B);
 
+    // A vendor layout that moves the buttons to other scan codes (the original-firmware Xbox One S pad 045e:02e0
+    // and its clones): the key code says what the button is. By position: X (left) is Y, Y (top) is X.
+    assert(pad_default_bit(304, PAD_KEY_BUTTON_A, 0, 0) == DM_BTN_B);
+    assert(pad_default_bit(305, PAD_KEY_BUTTON_B, 0, 0) == DM_BTN_A);
+    assert(pad_default_bit(306, PAD_KEY_BUTTON_X, 0, 0) == DM_BTN_Y);
+    assert(pad_default_bit(307, PAD_KEY_BUTTON_Y, 0, 0) == DM_BTN_X);
+    assert(pad_default_bit(308, PAD_KEY_BUTTON_L1, 0, 0) == DM_BTN_L);
+    assert(pad_default_bit(309, PAD_KEY_BUTTON_R1, 0, 0) == DM_BTN_R);
+    assert(pad_default_bit(310, PAD_KEY_BUTTON_SELECT, 0, 0) == DM_BTN_MINUS);
+    assert(pad_default_bit(311, PAD_KEY_BUTTON_START, 0, 0) == DM_BTN_PLUS);
+    assert(pad_default_bit(312, PAD_KEY_BUTTON_THUMBL, 0, 0) == DM_BTN_LS);
+    assert(pad_default_bit(313, PAD_KEY_BUTTON_THUMBR, 0, 0) == DM_BTN_RS);
+    // ... and by label: the print it is.
+    assert(pad_default_bit(306, PAD_KEY_BUTTON_X, 1, 0) == DM_BTN_X);
+    assert(pad_default_bit(307, PAD_KEY_BUTTON_Y, 1, 0) == DM_BTN_Y);
+    // A standard controller is untouched.
+    assert(pad_default_bit(PAD_SCAN_L1, PAD_KEY_BUTTON_L1, 0, 0) == DM_BTN_L);
+    assert(pad_default_bit(PAD_SCAN_START, PAD_KEY_BUTTON_START, 0, 0) == DM_BTN_PLUS);
+
     // No scan code (the d-pad has none): the key code's name it is.
     assert(pad_default_bit(0, PAD_KEY_DPAD_UP, 0, 0) == DM_BTN_UP);
     assert(pad_default_bit(0, PAD_KEY_DPAD_DOWN, 0, 0) == DM_BTN_DOWN);
