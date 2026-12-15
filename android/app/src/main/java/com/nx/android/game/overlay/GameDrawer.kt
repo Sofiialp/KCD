@@ -629,6 +629,8 @@ private fun PerfRows(pin: Int, onPick: (RatePin) -> Unit, rateSupported: Boolean
         "70mm IMAX (7:5 Crop)",
         "4:3 Classic (Fill)",
         "4:3 Classic (Crop)",
+        "5:4 (Fill)",
+        "5:4 (Crop)",
     )
     var aspect by remember { mutableStateOf(aspectMode().coerceIn(0, aspectLabels.lastIndex)) }
     OptionRow(Icons.Filled.Tv, "Aspect Ratio", aspectLabels, aspectLabels.getOrElse(aspect) { aspectLabels[0] }) { name ->

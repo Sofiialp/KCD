@@ -9,7 +9,7 @@ DM_ADAPT_UP_PCT	int	90	profile	?	perf_android.c	the governor steps up a rate whe
 DM_ALIAS_WINDOWS	bool		debug	?	hle_svc.c	
 DM_AOC_DIR	str		porter	?	hle_fs.c hle_misc.c	the folder of the add-on content (DLC) the porter installed
 DM_AOC_OWNED	int		debug	?	hle_misc.c	
-DM_ASPECT_MODE	int	0	app	live	gfx_vk_present.c jni_android.c	the picture's aspect ratio, set from the pause menu (Aspect Ratio): 0 = 16:9, 1 = 7:5 fill, 2 = 7:5 crop, 3 = 4:3 fill, 4 = 4:3 crop
+DM_ASPECT_MODE	int	0	app	live	gfx_vk_present.c jni_android.c	the picture's aspect ratio, set from the pause menu (Aspect Ratio): 0 = 16:9, 1 = 7:5 fill, 2 = 7:5 crop, 3 = 4:3 fill, 4 = 4:3 crop, 5 = 5:4 fill, 6 = 5:4 crop
 DM_AUDIO	int		debug	start	hle_audio.c	silent sink (Android defaults to real output)
 DM_AUDIO_DUMP	str		debug	?	hle_audio.c	
 DM_AUDIO_MUTE	bool		debug	?	hle_audio.c	diagnostic: the whole real-output path (AudioUnit callback pacing, background take-over) but with the output silenced (lifecycle tests on the Mac without noise)

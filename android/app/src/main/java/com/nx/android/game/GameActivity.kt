@@ -971,9 +971,9 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
      * 钉住一档（60/40/30）或放它自由自适应（0），即时生效（perf_android.c 的 fps_pin 每 30 帧重读一次）。
      */
     private fun aspectKey(): String = "aspect_mode.${titleId ?: "default"}"
-    private fun loadAspectMode(): Int = PrefsStore(this).str(aspectKey()).toIntOrNull()?.coerceIn(0, 4) ?: 0
+    private fun loadAspectMode(): Int = PrefsStore(this).str(aspectKey()).toIntOrNull()?.coerceIn(0, 6) ?: 0
     private fun saveAspectMode(mode: Int) {
-        val m = mode.coerceIn(0, 4)
+        val m = mode.coerceIn(0, 6)
         PrefsStore(this).put(aspectKey(), m.toString())
         runCatching { Native.aspectModeSet(m) }
     }

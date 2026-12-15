@@ -357,7 +357,7 @@ Java_com_nx_android_game_Native_aspectModeGet(JNIEnv *E, jclass c) {
     (void)E; (void)c;
     const char *e = getenv("DM_ASPECT_MODE");
     int v = e ? atoi(e) : 0;
-    return (v >= 0 && v <= 4) ? v : 0;
+    return (v >= 0 && v <= 6) ? v : 0;
 }
 
 // The Android game mode (the system's GameManager: 2 = performance, 1 = standard, -1 = unsupported). The host's

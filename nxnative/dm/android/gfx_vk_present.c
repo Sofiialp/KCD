@@ -1029,7 +1029,8 @@ static void present_one(vkimg_t *im, VkImage src, int cx, int cy, int cw, int ch
     double target_ar = (double)cw / (double)ch;
     if (am == 1 || am == 2) target_ar = 3000.0 / 2120.0;        // 70mm IMAX / OnePlus Pad 2 7:5 (~1.415)
     else if (am == 3 || am == 4) target_ar = 4.0 / 3.0;         // 4:3 Classic
-    if ((am == 2 || am == 4) && target_ar < (double)cw / (double)ch) {
+    else if (am == 5 || am == 6) target_ar = 5.0 / 4.0;         // 5:4 (close to a foldable's inner screen)
+    if ((am == 2 || am == 4 || am == 6) && target_ar < (double)cw / (double)ch) {
         int new_cw = (int)(ch * target_ar + 0.5);
         if (new_cw > 0 && new_cw < cw) { scx = cx + (cw - new_cw) / 2; scw = new_cw; }
     }
