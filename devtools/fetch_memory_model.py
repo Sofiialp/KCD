@@ -164,7 +164,7 @@ def main() -> None:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", default=os.environ.get("MEMORY_REPO", DEFAULT_REPO),
                     help="the repository that carries the release")
-    ap.add_argument("--version", default="",
+    ap.add_argument("--version", default="v2026.11.25",  # pinned: public-dist's latest release no longer carries the model
                     help="the release to fetch (default: the latest)")
     ap.add_argument("--dest", default=str(DEFAULT_DEST),
                     help="where the three files go")
