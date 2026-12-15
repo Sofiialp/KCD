@@ -182,6 +182,8 @@ android {
         getByName("debug") { signingConfig = signingConfigs.findByName("nx2android") ?: signingConfigs.getByName("debug") }
         release {
             isMinifyEnabled = false
+            // debuggable, so `adb shell run-as` can read the game's logs and edit its user.cfg on the phone
+            isDebuggable = true
             signingConfig = signingConfigs.findByName("nx2android") ?: signingConfigs.getByName("debug")
         }
     }
